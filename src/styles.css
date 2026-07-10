@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   ROAST EM — design tokens
+   Dark by default. All colors are oklch. No inline styles
+   in components — always reference tokens.
+   ========================================================= */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Roast Em brand tokens */
+  --color-fire: var(--fire);
+  --color-fire-dim: var(--fire-dim);
+  --color-fire-soft: var(--fire-soft);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+  --color-skull: var(--skull);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Roast Em always-dark palette */
+  --background: oklch(0.14 0 0);
+  --foreground: oklch(0.96 0 0);
+
+  --surface: oklch(0.19 0 0);
+  --surface-2: oklch(0.23 0 0);
+
+  --card: oklch(0.19 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.19 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+
+  /* Fire = the brand red-orange */
+  --fire: oklch(0.68 0.22 40);
+  --fire-dim: oklch(0.58 0.2 40);
+  --fire-soft: oklch(0.68 0.22 40 / 0.12);
+
+  --gold: oklch(0.82 0.16 85);
+  --silver: oklch(0.82 0.01 260);
+  --bronze: oklch(0.62 0.13 55);
+  --skull: oklch(0.72 0.01 260);
+
+  --primary: oklch(0.68 0.22 40);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.23 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.68 0.01 260);
+  --accent: oklch(0.23 0 0);
+  --accent-foreground: oklch(0.96 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.29 0 0);
+  --input: oklch(0.29 0 0);
+  --ring: oklch(0.68 0.22 40);
+}
+
+.dark {
+  /* Roast Em is always dark; alias .dark to :root values so shadcn variants work */
+  --background: oklch(0.14 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.19 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.19 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.68 0.22 40);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.23 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.68 0.01 260);
+  --accent: oklch(0.23 0 0);
+  --accent-foreground: oklch(0.96 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.29 0 0);
+  --input: oklch(0.29 0 0);
+  --ring: oklch(0.68 0.22 40);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--fire-soft);
+    color: var(--foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+
+  /* Accessible focus rings everywhere */
+  :focus-visible {
+    outline: 2px solid var(--fire);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* -------------------- Roast Em utilities -------------------- */
+
+@utility text-fire {
+  color: var(--fire);
+}
+@utility bg-fire {
+  background-color: var(--fire);
+}
+@utility bg-fire-soft {
+  background-color: var(--fire-soft);
+}
+@utility border-fire {
+  border-color: var(--fire);
+}
+
+@utility roast-heading {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+@utility hero-glow {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    height: 320px;
+    background: radial-gradient(ellipse, var(--fire-soft) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
